@@ -675,9 +675,9 @@ h2{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-.025em;line-
       <h2 class="rv d1" id="contactTitle">Talk to SignalCare</h2>
       <p class="lead rv d2" style="margin-top:18px" id="contactLead">Send a pilot, enterprise, or partner request. The team will receive it by email.</p>
       <div class="contact-list rv d3">
-        <div class="contact-item"><strong>Email</strong><span>contact@signalcare.ltd</span></div>
-        <div class="contact-item"><strong>Enterprise</strong><span>b.lee@signalcarecorp.com</span></div>
+        <div class="contact-item"><strong>Company email</strong><a href="mailto:contact@signalcare.ltd">contact@signalcare.ltd</a></div>
         <div class="contact-item"><strong>Representative email</strong><a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></div>
+        <div class="contact-item"><strong>Enterprise</strong><a href="mailto:b.lee@signalcarecorp.com">b.lee@signalcarecorp.com</a></div>
       </div>
     </div>
     <form class="contact-panel rv d2" id="contactForm">
@@ -1744,13 +1744,17 @@ function render(code) {
   set('contactChip', cc.chip); set('contactTitle', cc.title); set('contactLead', cc.lead);
   set('contactSubmit', cc.send);
   if (cc.contacts) {
-    var contactHtml = cc.contacts.map(function(row) {
-      return '<div class="contact-item"><strong>' + row[0] + '</strong><span>' + row[1] + '</span></div>';
-    }).join('');
     var contactList = document.querySelector('#contact .contact-list');
     var representativeLabels = {en:'Representative email',ko:'대표자 이메일',th:'อีเมลผู้แทนบริษัท',vi:'Email người đại diện',id:'Email perwakilan perusahaan',ar:'البريد الإلكتروني لممثل الشركة',zh:'公司代表邮箱',ru:'Электронная почта представителя'};
     set('ftRep', representativeLabels[code] || representativeLabels.en);
-    contactHtml += '<div class="contact-item"><strong>' + (representativeLabels[code] || representativeLabels.en) + '</strong><a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></div>';
+    var companyLabels = {en:'Company email',ko:'회사 이메일',th:'อีเมลบริษัท',vi:'Email công ty',id:'Email perusahaan',ar:'البريد الإلكتروني للشركة',zh:'公司邮箱',ru:'Электронная почта компании'};
+    var contactHtml = [
+      [companyLabels[code] || companyLabels.en, 'contact@signalcare.ltd'],
+      [code === 'ko' ? '대표 이메일' : representativeLabels[code] || representativeLabels.en, 'b.lee@signalcare.ltd'],
+      [code === 'ko' ? '엔터프라이즈' : cc.contacts[1][0], 'b.lee@signalcarecorp.com']
+    ].map(function(row) {
+      return '<div class="contact-item"><strong>' + row[0] + '</strong><a href="mailto:' + row[1] + '">' + row[1] + '</a></div>';
+    }).join('');
     if (contactList) contactList.innerHTML = contactHtml;
   }
   if (cc.labels) {
@@ -1814,7 +1818,7 @@ function normalizeLinks() {
     }
   });
   document.querySelectorAll('a[href^="mailto:"]').forEach(function(a) {
-    if (a.getAttribute('href') === 'mailto:b.lee@signalcare.ltd') return;
+    if (a.closest('.contact-list, .foot-contact')) return;
     a.href = '#contact';
     a.removeAttribute('target');
   });
