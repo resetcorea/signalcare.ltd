@@ -1063,7 +1063,8 @@ function downloadEstimate(format){
   if(!form.reportValidity())return;
   refreshEstimate(form);
   const url=new URL('/api/estimate-report',location.origin);
-  url.search=new URLSearchParams({...estimate,format});
+  url.search=new URLSearchParams({...estimate,format,lang:ST.lang,currency:ST.cur,
+    rate:String(estimateFX.rates[ST.cur]),rateDate:estimateFX.date});
   location.assign(url.href);
 }
 function editEstimate(f){

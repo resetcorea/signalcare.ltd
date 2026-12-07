@@ -1,7 +1,11 @@
 {
   "version": 2,
   "name": "signalcare-ai-site",
+  "redirects": [
+    { "source": "/agency/water", "destination": "/dashboard/#water", "permanent": false }
+  ],
   "rewrites": [
+    { "source": "/:desk(mes|eligibility|workflow)", "destination": "/api/desk-status?desk=:desk" },
     { "source": "/login", "destination": "/login.html" },
     { "source": "/signup", "destination": "/signup.html" },
     { "source": "/dashboard", "destination": "/dashboard/index.html" },
