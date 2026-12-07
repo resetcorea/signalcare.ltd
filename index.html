@@ -311,7 +311,7 @@ h2{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-.025em;line-
       </button>
       <div class="lp-menu" id="lpMenu"></div>
     </div>
-    <a href="/login" class="btn btn-o btn-sm" id="nLogin">Log In</a>
+    <a href="/dashboard/" class="btn btn-o btn-sm" id="nLogin">Admin Portal</a>
     <a href="/signup" class="btn btn-p btn-sm" id="nStart">Start Free →</a>
   </div>
 </nav>
@@ -1659,7 +1659,7 @@ function render(code) {
   /* Nav */
   set('nf', d.nav.f); set('nh', d.nav.h); set('na', d.nav.a); set('np', d.nav.p);
   set('ns', footerCols(d.code)[0].links[0].t);
-  set('nLogin', d.nav.login); set('nStart', d.nav.start);
+  set('nLogin', ({ko:'관리자 페이지',en:'Admin Portal',th:'หน้าผู้ดูแลระบบ',vi:'Trang quản trị',id:'Halaman Admin',ar:'صفحة المسؤول',zh:'管理页面',ru:'Панель администратора'})[code] || 'Admin Portal'); set('nStart', d.nav.start);
 
   /* Hero */
   set('hT1', d.hero.t1); set('hT2', d.hero.t2); set('hT3', d.hero.t3);
@@ -1807,7 +1807,7 @@ function normalizeLinks() {
   ['nLogin','nStart','hCta1','ctaB1'].forEach(function(id) {
     var a = $(id);
     if (a) {
-      a.href = id === 'nLogin' ? DASH : SIGNUP;
+      a.href = id === 'nLogin' ? '/dashboard/' : SIGNUP;
       a.removeAttribute('target');
     }
   });
