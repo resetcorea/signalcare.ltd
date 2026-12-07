@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
   const submitted = String(body.password || '');
   const personal = email === 'zenovou@gmail.com';
   const fresh = process.env.SIGNALCARE_ADMIN_PASSWORD_ONLY;
-  const single = personal && fresh && fresh.length >= 20 &&
+  const single = personal && fresh && Array.from(fresh).length >= 15 &&
     ![password, process.env.SIGNALCARE_PERSONAL_ADMIN_PASSWORD, process.env.SIGNALCARE_PERSONAL_ADMIN_PASSWORD_V2].includes(fresh);
   const requiredPassword = personal ? (single ? fresh : null) : password;
   if (!requiredPassword) {
