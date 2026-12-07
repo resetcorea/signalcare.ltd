@@ -222,7 +222,9 @@ h2{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-.025em;line-
 
 /* ── FOOTER ─────────────────────────── */
 .foot{padding:48px clamp(20px,5vw,72px) 32px;border-top:1px solid var(--b1)}
-.foot-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:30px}
+.foot-g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:30px}
+.foot-contact{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:16px 0;color:var(--t1);font-size:16px}
+.foot-contact a{color:var(--t1);font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 .foot-desc{font-size:15px;color:var(--t2);line-height:1.68;max-width:360px;margin:10px 0 14px}
 .foot-hash{font:600 10px var(--fm);color:rgba(194,255,71,.25)}
 .foot-h{font:800 11px var(--fm);letter-spacing:.09em;text-transform:uppercase;color:var(--t2);margin-bottom:13px}
@@ -725,13 +727,13 @@ h2{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-.025em;line-
         <div class="n-name">SIGNAL<em>CARE</em>.ltd</div>
       </div>
       <p class="foot-desc" id="ftDesc"></p>
-      <p><span id="ftRep">Representative email</span>: <a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></p>
       <div class="foot-hash" id="ftHash">SHA-256: —</div>
     </div>
     <div id="ftC1"></div>
     <div id="ftC2"></div>
     <div id="ftC3"></div>
   </div>
+  <p id="footer-contact" class="foot-contact"><strong id="ftRep">Representative email</strong><a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></p>
   <div class="foot-bot">
     <span id="ftBot"></span>
     <span>🇺🇸 English · 🇰🇷 한국어 · 🇹🇭 ไทย · 🇻🇳 Tiếng Việt · 🇮🇩 Indonesia · 🇸🇦 العربية · 🇨🇳 中文 · 🇷🇺 Русский</span>
@@ -1774,8 +1776,6 @@ function render(code) {
 
   /* Footer */
   set('ftDesc', d.foot.desc); set('ftBot', d.foot.bot);
-  var fg = document.querySelector('.foot-g');
-  if (fg) fg.style.gridTemplateColumns = '2fr 1fr 1fr';
   ['ftC1','ftC2','ftC3'].forEach(function(id) {
     var el = $(id);
     if (el) {
