@@ -86,7 +86,9 @@ form.addEventListener('submit',async(e)=>{
     const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const json=await res.json().catch(()=>({}));
     if(res.ok&&json.ok){location.href='/dashboard';return;}
-    statusEl.textContent=json.error||t.failed;statusEl.className='status err';
+    const setup={ko:'로그인 서버 설정이 완료되지 않았습니다. 관리자에게 문의해 주세요.',en:'Sign-in is not configured yet. Please contact the administrator.'};
+    statusEl.textContent=res.status===503?(setup[lang]||t.unavailable):res.status===401?t.failed:t.unavailable;
+    statusEl.className='status err';
   }catch(err){statusEl.textContent=t.unavailable;statusEl.className='status err';}
   finally{btn.disabled=false;btn.textContent=T[lang].submit;}
 });
