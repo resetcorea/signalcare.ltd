@@ -57,6 +57,7 @@ export default async function middleware(req) {
 
   try {
     const data = JSON.parse(new TextDecoder().decode(base64urlToBytes(payload)));
+    if (data.email === 'zenovou@gmail.com' && data.mfa !== 'totp') return redirectToLogin(req);
     if (!data.exp || data.exp < Math.floor(Date.now() / 1000)) return redirectToLogin(req);
   } catch (error) {
     return redirectToLogin(req);

@@ -45,6 +45,7 @@ html[dir="rtl"] body{text-align:right}html[dir="rtl"] .top,html[dir="rtl"] .bran
     <input id="email" name="email" type="email" autocomplete="email" required placeholder="이메일">
     <label for="password" id="passwordLabel">비밀번호</label>
     <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="비밀번호">
+    <div id="totpStep" hidden><label for="code">Microsoft Authenticator</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" disabled></div>
     <button type="submit" id="submitBtn">로그인</button>
     <div class="status" id="status"></div>
   </form>
@@ -85,6 +86,7 @@ form.addEventListener('submit',async(e)=>{
   try{
     const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const json=await res.json().catch(()=>({}));
+    if(res.ok && json.requiresTotp){$('totpStep').hidden=false;$('code').disabled=false;$('code').required=true;$('code').focus();statusEl.textContent='Microsoft Authenticator · 6 digits';return;}
     if(res.ok&&json.ok){location.href='/dashboard';return;}
     const setup={ko:'로그인 서버 설정이 완료되지 않았습니다. 관리자에게 문의해 주세요.',en:'Sign-in is not configured yet. Please contact the administrator.'};
     statusEl.textContent=res.status===503?(setup[lang]||t.unavailable):res.status===401?t.failed:t.unavailable;
