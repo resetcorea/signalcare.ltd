@@ -675,6 +675,7 @@ h2{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-.025em;line-
       <div class="contact-list rv d3">
         <div class="contact-item"><strong>Email</strong><span>contact@signalcare.ltd</span></div>
         <div class="contact-item"><strong>Enterprise</strong><span>b.lee@signalcarecorp.com</span></div>
+        <div class="contact-item"><strong>Representative email</strong><a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></div>
       </div>
     </div>
     <form class="contact-panel rv d2" id="contactForm">
@@ -1138,7 +1139,7 @@ const CONTACT_COPY = {
     labels:{name:'이름',company:'회사 / 기관',email:'이메일',country:'국가',type:'문의 유형',message:'문의 내용'},
     placeholders:{name:'성함을 입력하세요',company:'회사 또는 기관명',email:'name@company.com',country:'한국, 태국, 인도네시아...',message:'사업장, 프로젝트, 데이터셋, 도입 목표를 알려주세요.'},
     options:['AI MRV 파일럿','엔터프라이즈 상담','금융기관 문의','기술 파트너'],
-    contacts:[['대표 이메일','contact@signalcare.ltd'],['엔터프라이즈','b.lee@signalcarecorp.com']]},
+    contacts:[['연락 이메일','contact@signalcare.ltd'],['엔터프라이즈','b.lee@signalcarecorp.com']]},
   th:{chip:'ติดต่อ',title:'คุยกับ SignalCare',lead:'ส่งคำขอ Pilot, Enterprise, สถาบันการเงิน หรือ Partner ทีมงานจะได้รับทางอีเมล',send:'ส่งอีเมล →',sending:'กำลังส่ง...',ok:'ส่งข้อความแล้ว ทีม SignalCare จะตอบกลับทางอีเมล',fallback:'ยังไม่ได้ตั้งค่า Email API ระบบจะเปิดแอปอีเมลแทน',err:'ส่งผ่าน API ไม่สำเร็จ ระบบจะเปิดแอปอีเมลแทน',
     labels:{name:'ชื่อ',company:'บริษัท / องค์กร',email:'อีเมล',country:'ประเทศ',type:'ประเภทคำขอ',message:'ข้อความ'},
     placeholders:{name:'ชื่อของคุณ',company:'บริษัทหรือองค์กร',email:'name@company.com',country:'เกาหลี ไทย อินโดนีเซีย...',message:'บอกเราเกี่ยวกับไซต์ โครงการ ชุดข้อมูล หรือเป้าหมายการใช้งานของคุณ'},
@@ -1744,6 +1745,8 @@ function render(code) {
       return '<div class="contact-item"><strong>' + row[0] + '</strong><span>' + row[1] + '</span></div>';
     }).join('');
     var contactList = document.querySelector('#contact .contact-list');
+    var representativeLabels = {en:'Representative email',ko:'대표자 이메일',th:'อีเมลผู้แทนบริษัท',vi:'Email người đại diện',id:'Email perwakilan perusahaan',ar:'البريد الإلكتروني لممثل الشركة',zh:'公司代表邮箱',ru:'Электронная почта представителя'};
+    contactHtml += '<div class="contact-item"><strong>' + (representativeLabels[code] || representativeLabels.en) + '</strong><a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></div>';
     if (contactList) contactList.innerHTML = contactHtml;
   }
   if (cc.labels) {
