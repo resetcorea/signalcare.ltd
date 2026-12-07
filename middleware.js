@@ -1,7 +1,7 @@
 const COOKIE_NAME = 'sc_dash';
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/dashborad/:path*'],
+  matcher: ['/dashboard/:path*', '/dashborad/:path*', '/api/estimate-report'],
 };
 
 function base64urlToBytes(value) {
