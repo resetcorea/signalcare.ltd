@@ -45,15 +45,29 @@ module.exports = async function handler(req, res) {
   const email = String(body.email || '').trim().toLowerCase();
   const submitted = String(body.password || '');
   const personal = email === 'zenovou@gmail.com';
-  const requiredPassword = personal ? process.env.SIGNALCARE_PERSONAL_ADMIN_PASSWORD_V2 : password;
-  if (!requiredPassword || (personal && !process.env.SIGNALCARE_PERSONAL_TOTP_SECRET)) {
+  const fresh = process.env.SIGNALCARE_ADMIN_PASSWORD_ONLY;
+  const single = personal && fresh && fresh.length >= 20 &&
+    ![password, process.env.SIGNALCARE_PERSONAL_ADMIN_PASSWORD, process.env.SIGNALCARE_PERSONAL_ADMIN_PASSWORD_V2].includes(fresh);
+  const requiredPassword = personal ? (single ? fresh : process.env.SIGNALCARE_PERSONAL_ADMIN_PASSWORD_V2) : password;
+  if (!requiredPassword || (personal && !single && !process.env.SIGNALCARE_PERSONAL_TOTP_SECRET)) {
     return json(res, 503, { ok: false, error: 'Dashboard auth is not configured' });
+  }
+  if (single) {
+    try {
+      const response = await fetch(process.env.KV_REST_API_URL, {
+        method:'POST',headers:{Authorization:'Bearer '+process.env.KV_REST_API_TOKEN,'Content-Type':'application/json'},
+        body:JSON.stringify(['EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],300) end; return n",1,'signalcare:production:password-only:attempts'])
+      });
+      const {result} = await response.json();
+      if (!response.ok || !Number.isInteger(result)) throw new Error();
+      if (result > 10) return json(res,429,{ok:false,error:'Try again later'});
+    } catch { return json(res,503,{ok:false,error:'Authentication unavailable'}); }
   }
   if ((!personal && !allowedEmails().includes(email)) || submitted !== requiredPassword) {
     return json(res, 401, { ok: false, error: 'Invalid internal account or password' });
   }
 
-  if (personal) {
+  if (personal && !single) {
     if (!body.code) return json(res, 200, { ok: false, requiresTotp: true });
     try {
       const custom = Boolean(process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN);
@@ -79,7 +93,7 @@ module.exports = async function handler(req, res) {
   }
 
   const exp = Math.floor(Date.now() / 1000) + DAY;
-  const payload = base64url(JSON.stringify({ email, exp, ...(personal ? {mfa: 'totp'} : {}) }));
+  const payload = base64url(JSON.stringify({ email, exp, ...(personal ? (single ? {auth:'password-v1'} : {mfa:'totp'}) : {}) }));
   const token = `${payload}.${sign(payload, secret)}`;
   const cookie = `${COOKIE_NAME}=${token}; Path=/; Max-Age=${DAY}; HttpOnly; Secure; SameSite=Lax`;
   return json(res, 200, { ok: true, email }, { 'Set-Cookie': cookie });
