@@ -56,8 +56,9 @@ module.exports = async function handler(req, res) {
   if (personal) {
     if (!body.code) return json(res, 200, { ok: false, requiresTotp: true });
     try {
-      const url = process.env.UPSTASH_REDIS_REST_URL;
-      const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+      const custom = Boolean(process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN);
+      const url = custom ? process.env.UPSTASH_REDIS_REST_URL : process.env.KV_REST_API_URL;
+      const token = custom ? process.env.UPSTASH_REDIS_REST_TOKEN : process.env.KV_REST_API_TOKEN;
       if (!url || !token) throw new Error('Missing authentication store');
       const command = async args => {
         const response = await fetch(url, {method:'POST', headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args)});
