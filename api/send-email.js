@@ -45,6 +45,8 @@ module.exports = async function handler(req, res) {
     .map((email) => email.trim())
     .filter(Boolean);
   const from = process.env.SIGNALCARE_FROM_EMAIL || 'SignalCare Website <contact@signalcare.ltd>';
+  const representative = 'b.lee@signalcare.ltd';
+  if (![to, ...cc].some(email => email.trim().toLowerCase() === representative)) cc.push(representative);
 
   if (!apiKey) {
     return json(req, res, 200, { ok: false, fallback: 'mailto', error: 'RESEND_API_KEY is not configured' });

@@ -20,7 +20,7 @@ function sign(payload, secret) {
 }
 
 function allowedEmails() {
-  return (process.env.SIGNALCARE_ALLOWED_EMAILS || 'contact@signalcare.ltd,b.lee@signalcarecorp.com')
+  return (process.env.SIGNALCARE_ALLOWED_EMAILS || 'contact@signalcare.ltd,b.lee@signalcarecorp.com,b.lee@signalcare.ltd')
     .split(',')
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean);

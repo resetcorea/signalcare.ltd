@@ -725,6 +725,7 @@ h2{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-.025em;line-
         <div class="n-name">SIGNAL<em>CARE</em>.ltd</div>
       </div>
       <p class="foot-desc" id="ftDesc"></p>
+      <p><span id="ftRep">Representative email</span>: <a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></p>
       <div class="foot-hash" id="ftHash">SHA-256: —</div>
     </div>
     <div id="ftC1"></div>
@@ -1746,6 +1747,7 @@ function render(code) {
     }).join('');
     var contactList = document.querySelector('#contact .contact-list');
     var representativeLabels = {en:'Representative email',ko:'대표자 이메일',th:'อีเมลผู้แทนบริษัท',vi:'Email người đại diện',id:'Email perwakilan perusahaan',ar:'البريد الإلكتروني لممثل الشركة',zh:'公司代表邮箱',ru:'Электронная почта представителя'};
+    set('ftRep', representativeLabels[code] || representativeLabels.en);
     contactHtml += '<div class="contact-item"><strong>' + (representativeLabels[code] || representativeLabels.en) + '</strong><a href="mailto:b.lee@signalcare.ltd">b.lee@signalcare.ltd</a></div>';
     if (contactList) contactList.innerHTML = contactHtml;
   }
@@ -1812,6 +1814,7 @@ function normalizeLinks() {
     }
   });
   document.querySelectorAll('a[href^="mailto:"]').forEach(function(a) {
+    if (a.getAttribute('href') === 'mailto:b.lee@signalcare.ltd') return;
     a.href = '#contact';
     a.removeAttribute('target');
   });
@@ -1885,7 +1888,7 @@ function mailtoFallback(data) {
     'Type: ' + (data.type || '') + '\n\n' +
     (data.message || '')
   );
-  window.location.href = 'mailto:' + MAIL_TO + '?subject=' + subject + '&body=' + body;
+  window.location.href = 'mailto:' + MAIL_TO + '?cc=b.lee%40signalcare.ltd&subject=' + subject + '&body=' + body;
 }
 
 function setFormStatus(msg, cls) {
