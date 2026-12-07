@@ -5,8 +5,8 @@
     { "source": "/login", "destination": "/login.html" },
     { "source": "/signup", "destination": "/signup.html" },
     { "source": "/dashboard", "destination": "/dashboard/index.html" },
-    { "source": "/dashboard/:path*", "destination": "/dashboard/index.html" },
-    { "source": "/((?!api/|agency/|agency$|cooperation$|workspace-theme\\.css$).*)", "destination": "/index.html" }
+    { "source": "/dashboard/((?!water-demo\\.js$).*)", "destination": "/dashboard/index.html" },
+    { "source": "/((?!dashboard/|api/|agency/|agency$|cooperation$|workspace-theme\\.css$).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

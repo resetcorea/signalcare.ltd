@@ -298,6 +298,7 @@ body::before,body::after{display:none}.sidebar{background:#18211e}.topbar{backgr
 #aw-content:not(:empty){margin-block-end:24px}#aw-content iframe{display:block;border-radius:6px}
 @container(max-width:580px){.aw-grid{grid-template-columns:1fr;gap:16px}.aw-summary{grid-template-columns:1fr}.aw-summary button{display:flex;align-items:center;justify-content:space-between;gap:12px}.aw-summary strong{margin:0}}
 </style>
+<script src="/dashboard/water-demo.js" defer></script>
 </head>
 <body>
 
@@ -1192,6 +1193,13 @@ function pickAgency(n,scroll=true){
  // This preview has no agency backend. Do not embed the homepage fallback.
  if(!window.agencyDemoMetrics){
    const content=document.getElementById('aw-content');
+   const snapshot=window.waterDemo?.pages[lang]?.[agencyRoutes[n].split('/').pop()];
+   if(snapshot){
+     const frame=document.createElement('iframe');frame.title=label;
+     frame.setAttribute('sandbox','allow-same-origin');
+     frame.srcdoc='<meta charset="utf-8"><style>'+window.waterDemo.css+'</style>'+snapshot;
+     content.replaceChildren(frame);if(scroll)content.scrollIntoView({block:'nearest'});return;
+   }
    const notice=document.createElement('p');
    const notices={ko:'기관업무 서버 연결 전입니다.',en:'The agency service is not connected yet.',th:'ยังไม่ได้เชื่อมต่อบริการสำหรับหน่วยงาน',vi:'Dịch vụ cơ quan chưa được kết nối.',id:'Layanan instansi belum terhubung.',ar:'لم يتم ربط خدمة الجهات بعد.',zh:'机构业务服务尚未连接。',ru:'Сервис для организаций ещё не подключён.'};
    notice.textContent=notices[lang]||notices.en;
@@ -1215,7 +1223,7 @@ function serviceEmpty(key){
 }
 const PAGE_MAP={
   biogas:biogasPage,
-  water:()=>document.documentElement.dataset.carbonWorkspace==="integrated" ? agencyWorkspace() : serviceEmpty("water"),
+  water:agencyWorkspace,
   recycling:()=>serviceEmpty("recycling"),
   biomass:biomassPage,
   dashboard:pgDashboard,
