@@ -1229,6 +1229,29 @@ function pickAgency(n,scroll=true){
  frame.src=url.href;
  const content=document.getElementById('aw-content');content.replaceChildren(frame);if(scroll)content.scrollIntoView({block:'nearest'});
 }
+const recycleCopy={
+ ko:'반입량|재활용 완료량|미재활용량|재활용률|재활용량은 반입량을 초과할 수 없습니다.',
+ en:'Waste received|Waste recycled|Not recycled|Recycling rate|Recycled mass cannot exceed incoming mass.',
+ th:'ปริมาณรับเข้า|ปริมาณรีไซเคิล|ปริมาณที่ไม่ได้รีไซเคิล|อัตราการรีไซเคิล|ปริมาณรีไซเคิลต้องไม่เกินปริมาณรับเข้า',
+ vi:'Khối lượng tiếp nhận|Khối lượng tái chế|Chưa tái chế|Tỷ lệ tái chế|Khối lượng tái chế không được lớn hơn khối lượng tiếp nhận.',
+ id:'Massa masuk|Massa didaur ulang|Tidak didaur ulang|Tingkat daur ulang|Massa daur ulang tidak boleh melebihi massa masuk.',
+ ar:'الكمية الواردة|الكمية المعاد تدويرها|الكمية غير المعاد تدويرها|نسبة إعادة التدوير|لا يمكن أن تتجاوز الكمية المعاد تدويرها الكمية الواردة.',
+ zh:'接收量|已回收量|未回收量|回收率|回收量不能超过接收量。',
+ ru:'Принято отходов|Переработано|Не переработано|Доля переработки|Переработанная масса не может превышать поступившую.'
+};
+const recyclingInput=['',''];
+function recyclingResult(){
+ const labels=(recycleCopy[ST.lang]||recycleCopy.en).split('|');
+ const [received,recycled]=recyclingInput.map(Number);
+ if(recyclingInput.includes('')||![received,recycled].every(v=>Number.isFinite(v)&&v>=0))return '—';
+ if(recycled>received)return labels[4];
+ const fmt=v=>v.toLocaleString(ST.lang,{maximumFractionDigits:3});
+ return labels[2]+': '+fmt(received-recycled)+' t · '+labels[3]+': '+(received?fmt(100*(recycled/received))+'%':'—');
+}
+function recyclingPage(){
+ const l=(recycleCopy[ST.lang]||recycleCopy.en).split('|');
+ return '<article class="estimate"><h2>'+serviceLabels[ST.lang][3]+'</h2><form onsubmit="event.preventDefault()" oninput="recyclingInput[event.target.dataset.r]=event.target.validity.valid?event.target.value: &quot;&quot;;this.querySelector(&quot;output&quot;).textContent=recyclingResult()">'+recyclingInput.map((v,i)=>'<label>'+l[i]+' (t)<input type="number" required min="0" step="any" data-r="'+i+'" value="'+bioEsc(v)+'"></label>').join('')+'<output aria-live="polite">'+recyclingResult()+'</output></form></article>';
+}
 function serviceEmpty(key){
   const labels=serviceLabels[ST.lang]||serviceLabels.en;
   return '<section class="cb"><h2>'+labels[1+serviceKeys.indexOf(key)]+'</h2><p style="margin-top:12px;color:var(--t2)">'+labels[4]+'</p></section>';
@@ -1236,7 +1259,7 @@ function serviceEmpty(key){
 const PAGE_MAP={
   biogas:biogasPage,
   water:agencyWorkspace,
-  recycling:()=>serviceEmpty("recycling"),
+  recycling:recyclingPage,
   biomass:biomassPage,
   dashboard:pgDashboard,
   carbonMap:pgCarbonMap,
