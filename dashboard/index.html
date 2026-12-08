@@ -1305,7 +1305,7 @@ function recyclingResult(){
 }
 function recyclingPage(){
  const l=(recycleCopy[ST.lang]||recycleCopy.en).split('|');
- return '<article class="estimate"><h2>'+serviceLabels[ST.lang][3]+'</h2><form onsubmit="event.preventDefault()" oninput="recyclingInput[event.target.dataset.r]=event.target.validity.valid?event.target.value: &quot;&quot;;this.querySelector(&quot;output&quot;).textContent=recyclingResult()">'+recyclingInput.map((v,i)=>'<label>'+l[i]+' (t)<input type="number" required min="0" step="any" data-r="'+i+'" value="'+bioEsc(v)+'"></label>').join('')+'<output aria-live="polite">'+recyclingResult()+'</output></form></article>';
+ return '<article class="estimate"><h2>'+serviceLabels[ST.lang][3]+'</h2>'+cheongdoSampleReport()+'<form onsubmit="event.preventDefault()" oninput="recyclingInput[event.target.dataset.r]=event.target.validity.valid?event.target.value: &quot;&quot;;this.querySelector(&quot;output&quot;).textContent=recyclingResult()">'+recyclingInput.map((v,i)=>'<label>'+l[i]+' (t)<input type="number" required min="0" step="any" data-r="'+i+'" value="'+bioEsc(v)+'"></label>').join('')+'<output aria-live="polite">'+recyclingResult()+'</output></form></article>';
 }
 function serviceEmpty(key){
   const labels=serviceLabels[ST.lang]||serviceLabels.en;
