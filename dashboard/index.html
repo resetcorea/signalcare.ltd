@@ -1336,7 +1336,16 @@ function printChartReport(){
 }
 function corePage(key){
  const name=key==='farms'?({ko:'사업장 관리',en:'Site management'}[ST.lang]||nt(key)):nt(key);
- return '<h1>'+name+'</h1>'+(key==='reports'?chartReport():'')+'<div id="aw-content" aria-live="polite"></div>';
+ return '<h1>'+name+'</h1>'+(key==='reports'?cheongdoSampleReport()+chartReport():'')+'<div id="aw-content" aria-live="polite"></div>';
+}
+function cheongdoSampleReport(){
+ const ko=ST.lang==='ko';
+ const names=ko?['반입 순중량','생산 투입량','자원화 생산량','자원화 제품 출하량','외부 처리 잔재물','기존 폐기 경로 전환량','톤당 전력 사용량']:['Net intake','Production input','Recovered product','Product shipped','Residue dispatched','Eligible diversion','Electricity per tonne'];
+ const mass={intake:10000,input:10000,product:7000,shipment:5000,residue:null,diversion:null};
+ const values=[...Object.values(mass),120/(mass.input/1000)];
+ const evidence=['W-01','WO-01','QC-01 · P-01','S-01','','','E-01 · WO-01'];
+ const missing=ko?'확인된 증빙 없음':'No confirmed evidence';
+ return '<section class="paid-tile"><h2>'+(ko?'청도 월간 자원화 성과':'Cheongdo monthly recovery performance')+'</h2><p>2027-01 · '+(ko?'예제 원장 · 실제 승인 보고서 아님':'Example ledger · not an approved report')+'</p>'+values.map((v,i)=>'<details><summary>'+names[i]+' · '+(v===null?'—':v.toLocaleString(ST.lang)+(i===6?' kWh/t':' kg'))+'</summary><p>'+(evidence[i]?'DEMO-B01 · '+evidence[i]:missing)+(i===6?' · 120 kWh / 10 t':'')+'</p></details>').join('')+'</section>';
 }
 async function openCore(key){
  const mount=document.getElementById('aw-content');
