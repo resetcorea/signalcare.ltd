@@ -40,6 +40,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 
 /* ─── SHELL ─── */
 .shell{position:relative;z-index:1;display:flex;min-height:100vh}
+.shell .main{min-width:0}.estimate .cd-ledger details{margin:0}
 
 /* ─── SIDEBAR ─── */
 .sidebar{width:var(--sw);flex-shrink:0;background:rgba(6,8,16,.96);border-right:1px solid var(--b1);
@@ -1345,7 +1346,10 @@ function cheongdoSampleReport(){
  const values=[...Object.values(mass),120/(mass.input/1000)];
  const evidence=['W-01','WO-01','QC-01 · P-01','S-01','','','E-01 · WO-01'];
  const missing=ko?'확인된 증빙 없음':'No confirmed evidence';
- return '<section class="paid-tile"><h2>'+(ko?'청도 월간 자원화 성과':'Cheongdo monthly recovery performance')+'</h2><p>2027-01 · '+(ko?'예제 원장 · 실제 승인 보고서 아님':'Example ledger · not an approved report')+'</p>'+values.map((v,i)=>'<details><summary>'+names[i]+' · '+(v===null?'—':v.toLocaleString(ST.lang)+(i===6?' kWh/t':' kg'))+'</summary><p>'+(evidence[i]?'DEMO-B01 · '+evidence[i]:missing)+(i===6?' · 120 kWh / 10 t':'')+'</p></details>').join('')+'</section>';
+ const title=ko?'청도 월간 자원화 성과':'Cheongdo monthly recovery performance';
+ return `<style>
+ .cd-ledger{margin:16px 0 24px;color:var(--t1);min-width:0}.cd-ledger header{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;border-block-start:2px solid var(--ac);padding:15px 0 10px}.cd-ledger header h2{margin:0;font-size:20px}.cd-ledger header time{color:var(--ac);font-variant-numeric:tabular-nums}.cd-ledger .cd-note{margin:0 0 12px;color:var(--t2);font-size:12px}.cd-ledger table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--s1);color:var(--t1)}.cd-ledger th,.cd-ledger td{padding:11px 10px;border-bottom:1px solid var(--b1);text-align:start;white-space:normal;overflow-wrap:anywhere;font-size:13px}.cd-ledger thead th{background:var(--s2);color:var(--t2);font-size:12px}.cd-ledger .cd-num{text-align:end;font-variant-numeric:tabular-nums;font-weight:650}.cd-ledger tbody tr:hover{background:var(--s2)}.cd-ledger summary{color:var(--ac);cursor:pointer}.cd-ledger summary:focus-visible{outline:2px solid var(--ac)}.cd-ledger details p{color:var(--t2);font-size:12px;margin:6px 0}.cd-ledger .cd-missing{color:var(--gd)}@media(max-width:600px){.cd-ledger td,.cd-ledger th{padding:9px 4px;font-size:12px}}
+ </style><section class="cd-ledger"><header><h2>${title}</h2><time datetime="2027-01">2027-01</time></header><p class="cd-note">${ko?'예제 원장 · 실제 승인 보고서 아님':'Example ledger · not an approved report'}</p><table aria-label="${title}"><colgroup><col style="width:36%"><col style="width:22%"><col style="width:15%"><col style="width:27%"></colgroup><thead><tr><th scope="col">${ko?'성과 지표':'Metric'}</th><th scope="col" class="cd-num">${ko?'월간 합계':'Monthly value'}</th><th scope="col">${ko?'단위':'Unit'}</th><th scope="col">${ko?'배치·증빙':'Evidence'}</th></tr></thead><tbody>${values.map((v,i)=>`<tr><th scope="row">${names[i]}</th><td class="cd-num">${v===null?'—':v.toLocaleString(ST.lang)}</td><td>${i===6?'kWh/t':'kg'}</td><td>${evidence[i]?`<details><summary>${ko?'근거 보기':'Details'}</summary><p>DEMO-B01<br>${evidence[i]}${i===6?'<br>120 kWh / 10 t':''}</p></details>`:`<span class="cd-missing" title="${missing}">${ko?'미확인':'Unconfirmed'}</span>`}</td></tr>`).join('')}</tbody></table></section>`;
 }
 async function openCore(key){
  const mount=document.getElementById('aw-content');
