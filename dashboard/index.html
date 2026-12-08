@@ -634,8 +634,20 @@ function paidOverview(){
  ];
  const metrics=['257,894.4 MWh','2,370 tCO₂e','75 / 100 t','30,000 m³','00:00 – 24:00','10,000,000 KRW','24 → 18 → 12 → 8','Q4'];
  const targets=['biomass','biogas','recycling','water','water','biomass','auditLogs','dashboard'];
+ const [capacity,use,recovered,remaining]=({
+ ko:'설비용량|설비이용률|재활용|미재활용',en:'Capacity|Capacity factor|Recycled|Not recycled',th:'กำลังผลิต|อัตราการใช้กำลังผลิต|รีไซเคิล|ไม่รีไซเคิล',vi:'Công suất|Hệ số công suất|Tái chế|Chưa tái chế',id:'Kapasitas|Faktor kapasitas|Didaur ulang|Tidak didaur ulang',ar:'القدرة|معامل القدرة|معاد التدوير|غير معاد التدوير',zh:'装机容量|容量因子|已回收|未回收',ru:'Мощность|КИУМ|Переработано|Не переработано'
+ }[ST.lang]||'Capacity|Capacity factor|Recycled|Not recycled').split('|');
+ const fmt=v=>v.toLocaleString(ST.lang);
+ const graph=content=>`<svg aria-hidden="true" viewBox="0 0 300 96">${content}</svg>`;
+ const spark=[2010,2070,2040,2210,2170,2290,2370];
+ const lead=[
+ `<div class="paid-split"><strong>${fmt(257894.4)} <small>MWh</small></strong><div><small>${capacity}</small><b>40 MWe</b><small>${use}</small><b>80%</b></div></div>`,
+ `<div class="paid-split"><strong>${fmt(spark.at(-1))} <small>tCO₂e</small></strong><div>${graph(line(spark.map(v=>80-(v-2000)/6),blue))}<b>+${fmt(Math.round((spark.at(-1)/spark[0]-1)*1000)/10)}%</b></div></div>`,
+ `<div class="paid-split"><svg viewBox="95 0 110 98" aria-hidden="true">${charts[2]}</svg><div><small>■ ${recovered}</small><b>75 t · 75%</b><small>□ ${remaining}</small><b>25 t · 25%</b></div></div>`
+ ];
  return `<style>.paid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid #639cff;padding-bottom:12px;margin-bottom:16px}.paid-head h1{font-size:25px;margin:0}.paid-head small,.paid-tile small{color:#b1bed0}.paid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.paid-tile{background:#151a22;color:#f3f6fb;border:1px solid #334051;border-radius:6px;padding:14px 18px;text-align:start;min-width:0}.paid-tile h2{font-size:15px;margin:0 0 6px}.paid-tile strong{font:600 19px var(--fm);display:block}.paid-tile svg{display:block;width:100%;height:90px}.paid-tile:focus-visible,.paid-tile:hover{border-color:#649aff}@media(max-width:540px){.paid-grid{gap:7px}.paid-tile{padding:9px}.paid-tile strong{font-size:13px}.paid-tile h2{font-size:13px}.paid-tile svg{height:64px}}</style>
- <header class="paid-head"><h1>${nt('dashboard')}</h1><small>${labels[0]}</small></header><div class="paid-grid">${charts.map((chart,i)=>`<${i===7?'section':'button type="button" onclick="goPage(\''+targets[i]+'\')"'} class="paid-tile"><h2>${labels[i+1]}</h2><strong>${metrics[i]}</strong><svg aria-hidden="true" viewBox="0 0 300 96">${chart}</svg></${i===7?'section':'button'}>`).join('')}</div>`;
+ <style>.paid-split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;min-height:104px;gap:12px}.paid-split>div{border-inline-start:1px solid #334051;padding-inline-start:12px}.paid-split strong{font-size:26px}.paid-split small,.paid-split b{display:block}.paid-split small{font-size:12px}.paid-split b{margin:2px 0 6px}.paid-split div svg{height:38px}@media(max-width:600px){.paid-grid{grid-template-columns:1fr}}</style>
+ <header class="paid-head"><h1>${nt('dashboard')}</h1><small>${labels[0]}</small></header><div class="paid-grid">${charts.map((chart,i)=>`<${i===7?'section':'button type="button" onclick="goPage(\''+targets[i]+'\')"'} class="paid-tile"><h2>${labels[i+1]}</h2>${lead[i]??('<strong>'+metrics[i]+'</strong>'+graph(chart))}</${i===7?'section':'button'}>`).join('')}</div>`;
 }
 function pgDashboard(){const cu=C();return`
 <p class="estimate-note">${({ko:'예제 데이터',en:'Example data',th:'ข้อมูลตัวอย่าง',vi:'Dữ liệu mẫu',id:'Data contoh',ar:'بيانات توضيحية',zh:'示例数据',ru:'Пример данных'})[ST.lang]}</p>
