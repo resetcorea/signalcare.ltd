@@ -606,6 +606,37 @@ const tenantMini=()=>{const rl=TENANT_REGION_LABELS[ST.lang]||TENANT_REGION_LABE
 ══════════════════════════════════════════ -->
 <script>
 /* ════════════════════ DASHBOARD ════════════════════ */
+function paidOverview(){
+ const labels=({
+ ko:'예제 데이터|연간 순송전량|메탄 감축 잠재량|폐기물 재활용률|월별 처리수량|시간대별 가동률|탄소사업 손익|검증 진행 건수|분기 목표 달성률',
+ en:'Example data|Annual net export|Methane reduction potential|Recycling rate|Monthly water treatment|Hourly utilization|Carbon project balance|Verification pipeline|Quarterly target',
+ th:'ข้อมูลตัวอย่าง|ไฟฟ้าสุทธิรายปี|ศักยภาพลดมีเทน|อัตรารีไซเคิล|ปริมาณน้ำรายเดือน|การใช้งานรายชั่วโมง|ผลตอบแทนโครงการ|งานตรวจสอบ|เป้าหมายรายไตรมาส',
+ vi:'Dữ liệu mẫu|Điện ròng hằng năm|Tiềm năng giảm mê-tan|Tỷ lệ tái chế|Lượng nước theo tháng|Công suất theo giờ|Cân đối dự án|Tiến độ thẩm tra|Mục tiêu quý',
+ id:'Data contoh|Ekspor listrik tahunan|Potensi reduksi metana|Tingkat daur ulang|Pengolahan air bulanan|Utilisasi per jam|Saldo proyek karbon|Progres verifikasi|Target kuartal',
+ ar:'بيانات توضيحية|صافي الكهرباء السنوي|إمكانات خفض الميثان|معدل إعادة التدوير|معالجة المياه الشهرية|التشغيل بالساعة|رصيد مشروع الكربون|تقدم التحقق|الهدف الفصلي',
+ zh:'示例数据|年净上网电量|甲烷减排潜力|回收率|月处理水量|每小时利用率|碳项目收支|核查进度|季度目标',
+ ru:'Пример данных|Годовая поставка энергии|Потенциал сокращения метана|Доля переработки|Обработка воды по месяцам|Загрузка по часам|Баланс проекта|Ход проверки|Квартальная цель'
+ }[ST.lang]||'').split('|');
+ const blue='#649aff',light='#9dd9ec',dim='#334258';
+ const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/>`;
+ const line=(ys,color)=>`<polyline points="${ys.map((y,i)=>[8+i*284/(ys.length-1),y].join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="3"/>`;
+ const grid=[20,45,70].map(y=>rect(6,y,286,.7,dim)).join('');
+ const arc=(d,total,color)=>`<circle cx="150" cy="49" r="35" fill="none" stroke="${color}" stroke-width="11" pathLength="100" stroke-dasharray="${d} ${total}" transform="rotate(-90 150 49)"/>`;
+ const charts=[
+ grid+line([75,68,69,54,57,41,44,28,32,13],blue),
+ grid+line([70,52,58,40,39,27,32,20],blue)+line([84,77,71,72,59,61,50,47],light),
+ arc(100,0,dim)+arc(75,25,blue)+'<text x="150" y="55" text-anchor="middle" fill="white" font-size="18">75%</text>',
+ grid+[39,45,42,54,59,74].map((h,i)=>rect(20+i*47,84-h,24,h*.65,blue)+rect(20+i*47,84-h*.35,24,h*.35,light)).join(''),
+ Array.from({length:84},(_,i)=>rect(8+i%14*20,8+Math.floor(i/14)*13,17,10,['#243342','#304969','#446590','#6098db'][(i%14+Math.floor(i/14))%4])).join(''),
+ grid+rect(25,15,51,69,blue)+rect(122,15,51,41,light)+rect(219,56,51,28,blue),
+ [265,208,144,90].map((w,i)=>rect(12,7+i*21,w,13,[blue,'#5788d6','#4f729e',dim][i])).join(''),
+ '<path d="M85 80 A65 65 0 0 1 215 80" fill="none" stroke="'+dim+'" stroke-width="11"/><path d="M85 80 A65 65 0 0 1 215 80" pathLength="100" stroke-dasharray="70 30" fill="none" stroke="'+blue+'" stroke-width="11"/><text x="150" y="75" text-anchor="middle" fill="white" font-size="25">70%</text>'
+ ];
+ const metrics=['257,894.4 MWh','2,370 tCO₂e','75 / 100 t','30,000 m³','00:00 – 24:00','10,000,000 KRW','24 → 18 → 12 → 8','Q4'];
+ const targets=['biomass','biogas','recycling','water','water','biomass','auditLogs','dashboard'];
+ return `<style>.paid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid #639cff;padding-bottom:12px;margin-bottom:16px}.paid-head h1{font-size:25px;margin:0}.paid-head small,.paid-tile small{color:#b1bed0}.paid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.paid-tile{background:#151a22;color:#f3f6fb;border:1px solid #334051;border-radius:6px;padding:14px 18px;text-align:start;min-width:0}.paid-tile h2{font-size:15px;margin:0 0 6px}.paid-tile strong{font:600 19px var(--fm);display:block}.paid-tile svg{display:block;width:100%;height:90px}.paid-tile:focus-visible,.paid-tile:hover{border-color:#649aff}@media(max-width:540px){.paid-grid{gap:7px}.paid-tile{padding:9px}.paid-tile strong{font-size:13px}.paid-tile h2{font-size:13px}.paid-tile svg{height:64px}}</style>
+ <header class="paid-head"><h1>${nt('dashboard')}</h1><small>${labels[0]}</small></header><div class="paid-grid">${charts.map((chart,i)=>`<${i===7?'section':'button type="button" onclick="goPage(\''+targets[i]+'\')"'} class="paid-tile"><h2>${labels[i+1]}</h2><strong>${metrics[i]}</strong><svg aria-hidden="true" viewBox="0 0 300 96">${chart}</svg></${i===7?'section':'button'}>`).join('')}</div>`;
+}
 function pgDashboard(){const cu=C();return`
 <p class="estimate-note">${({ko:'예제 데이터',en:'Example data',th:'ข้อมูลตัวอย่าง',vi:'Dữ liệu mẫu',id:'Data contoh',ar:'بيانات توضيحية',zh:'示例数据',ru:'Пример данных'})[ST.lang]}</p>
 <div class="krow k6 fu d0">
@@ -1273,7 +1304,7 @@ const PAGE_MAP={
   water:agencyWorkspace,
   recycling:recyclingPage,
   biomass:biomassPage,
-  dashboard:pgDashboard,
+  dashboard:paidOverview,
   carbonMap:pgCarbonMap,
   billing:pgBilling,
   auditLogs:pgAuditLogs,
