@@ -41,6 +41,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 /* ─── SHELL ─── */
 .shell{position:relative;z-index:1;display:flex;min-height:100vh}
 .shell .main{min-width:0}.estimate .cd-ledger details{margin:0}
+@media(max-width:600px){.cd-ledger{max-width:calc(100dvw - var(--swm) - 48px)}}
 
 /* ─── SIDEBAR ─── */
 .sidebar{width:var(--sw);flex-shrink:0;background:rgba(6,8,16,.96);border-right:1px solid var(--b1);
