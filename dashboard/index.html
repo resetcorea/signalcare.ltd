@@ -301,6 +301,7 @@ body::before,body::after{display:none}.sidebar{background:#18211e}.topbar{backgr
 @container(max-width:580px){.aw-grid{grid-template-columns:1fr;gap:16px}.aw-summary{grid-template-columns:1fr}.aw-summary button{display:flex;align-items:center;justify-content:space-between;gap:12px}.aw-summary strong{margin:0}}
 </style>
 <script src="/dashboard/water-demo.js" defer></script>
+<script src="/dashboard/intake-check.js" defer></script>
 </head>
 <body>
 
@@ -1310,7 +1311,7 @@ function recyclingResult(){
 }
 function recyclingPage(){
  const l=(recycleCopy[ST.lang]||recycleCopy.en).split('|');
- return '<article class="estimate"><h2>'+serviceLabels[ST.lang][3]+'</h2>'+cheongdoSampleReport()+'<form onsubmit="event.preventDefault()" oninput="recyclingInput[event.target.dataset.r]=event.target.validity.valid?event.target.value: &quot;&quot;;this.querySelector(&quot;output&quot;).textContent=recyclingResult()">'+recyclingInput.map((v,i)=>'<label>'+l[i]+' (t)<input type="number" required min="0" step="any" data-r="'+i+'" value="'+bioEsc(v)+'"></label>').join('')+'<output aria-live="polite">'+recyclingResult()+'</output></form></article>';
+ return '<article class="estimate"><h2>'+serviceLabels[ST.lang][3]+'</h2><sc-intake-check lang="'+ST.lang+'"></sc-intake-check>'+cheongdoSampleReport()+'<form onsubmit="event.preventDefault()" oninput="recyclingInput[event.target.dataset.r]=event.target.validity.valid?event.target.value: &quot;&quot;;this.querySelector(&quot;output&quot;).textContent=recyclingResult()">'+recyclingInput.map((v,i)=>'<label>'+l[i]+' (t)<input type="number" required min="0" step="any" data-r="'+i+'" value="'+bioEsc(v)+'"></label>').join('')+'<output aria-live="polite">'+recyclingResult()+'</output></form></article>';
 }
 function serviceEmpty(key){
   const labels=serviceLabels[ST.lang]||serviceLabels.en;
